@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { it } from 'node:test';
 import {
     calculateDisplayViewOffset,
+    ensureRenderingAreaResize,
     removeViewResizeListener,
     renderingBufferPlan,
     renderingBufferSize,
@@ -117,4 +118,121 @@ it('updates only rendering resources and keeps the camera object untouched', ():
     assert.equal(view.camera.camera3D, camera);
     assert.equal(canvas.style.width, '100%');
     assert.equal(labelElement.style.transform, 'scale(0.9377289377289377, 0.9375)');
+});
+interface LoggedMessages {
+    warnings: string[];
+    errors: string[];
+    logger: { warn(message: string): void; error(message: string): void };
+}
+
+function createLogger(): LoggedMessages {
+    const warnings: string[] = [];
+    const errors: string[] = [];
+    return {
+        warnings,
+        errors,
+        logger: {
+            warn: (message: string): void => { warnings.push(message); },
+            error: (message: string): void => { errors.push(message); },
+        },
+    };
+}
+
+function createMirrorView(onWindowResize?: (width: number, height: number) => void): MirrorView {
+    const gfxEngine: MirrorView['mainLoop']['gfxEngine'] = {
+        renderer: {
+            setPixelRatio: (): void => { },
+            getContext: (): WebGLRenderingContext => { return { MAX_RENDERBUFFER_SIZE: 1, MAX_TEXTURE_SIZE: 2, getParameter: (): number => { return 4096; } } as unknown as WebGLRenderingContext; },
+            domElement: { style: {} } as HTMLCanvasElement,
+        },
+    };
+    if (onWindowResize !== undefined) {
+        gfxEngine.onWindowResize = onWindowResize;
+    }
+    return {
+        camera: { camera3D: {} },
+        notifyChange: (): void => { },
+        mainLoop: { gfxEngine },
+    };
+}
+
+it('keeps the bundled resizeRenderingArea without adding a substitute', (): void => {
+    const view = createMirrorView((): void => { });
+    const nativeResize = (): void => { };
+    view.resizeRenderingArea = nativeResize;
+    const logged = createLogger();
+
+    assert.equal(ensureRenderingAreaResize(view, logged.logger), 'native');
+    assert.equal(view.resizeRenderingArea, nativeResize);
+    assert.deepEqual(logged.warnings, []);
+    assert.deepEqual(logged.errors, []);
+});
+
+it('adds a substitute to the mirror instance only, resizing the engine without touching the camera', (): void => {
+    class BundledView {
+        camera = {
+            camera3D: { fov: 30, aspect: 16 / 9, zoom: 1, projectionMatrix: [1, 2, 3] },
+            width: 7680,
+            height: 4320,
+            _preSSE: 1234,
+        };
+    }
+    const calls: number[][] = [];
+    const mirror = createMirrorView((width: number, height: number): void => { calls.push([width, height]); });
+    const view = Object.assign(new BundledView(), { notifyChange: mirror.notifyChange, mainLoop: mirror.mainLoop }) as BundledView & MirrorView;
+    const cameraBefore = structuredClone(view.camera);
+    const logged = createLogger();
+
+    assert.equal(ensureRenderingAreaResize(view, logged.logger), 'substitute');
+    assert.equal(Object.hasOwn(view, 'resizeRenderingArea'), true);
+    assert.equal('resizeRenderingArea' in BundledView.prototype, false);
+
+    view.resizeRenderingArea?.(800, 450);
+    assert.deepEqual(calls, [[800, 450]]);
+    assert.deepEqual(view.camera, cameraBefore);
+    assert.equal(logged.warnings.length, 1);
+    assert.deepEqual(logged.errors, []);
+});
+
+it('ignores invalid sizes in the substitute', (): void => {
+    const calls: number[][] = [];
+    const view = createMirrorView((width: number, height: number): void => { calls.push([width, height]); });
+    ensureRenderingAreaResize(view, createLogger().logger);
+
+    view.resizeRenderingArea?.(0, 450);
+    view.resizeRenderingArea?.(800, -1);
+    view.resizeRenderingArea?.(Number.NaN, 450);
+    view.resizeRenderingArea?.(800, Infinity);
+    assert.deepEqual(calls, []);
+});
+
+it('reports an error without throwing when the bundle cannot resize the rendering area', (): void => {
+    const view = createMirrorView();
+    const logged = createLogger();
+
+    assert.equal(ensureRenderingAreaResize(view, logged.logger), 'unavailable');
+    assert.equal(view.resizeRenderingArea, undefined);
+    assert.equal(logged.errors.length, 1);
+    assert.deepEqual(logged.warnings, []);
+    assert.equal(resizeMirrorRendering(view, {
+        physicalWidth: 800,
+        physicalHeight: 450,
+        cssWidth: 800,
+        cssHeight: 450,
+    }), null);
+});
+
+it('resizes through the substitute when the bundle lacks resizeRenderingArea', (): void => {
+    const calls: number[][] = [];
+    const view = createMirrorView((width: number, height: number): void => { calls.push([width, height]); });
+    ensureRenderingAreaResize(view, createLogger().logger);
+
+    const plan = resizeMirrorRendering(view, {
+        physicalWidth: 1600,
+        physicalHeight: 900,
+        cssWidth: 1600,
+        cssHeight: 900,
+    });
+    assert.deepEqual(plan?.actual, { width: 1600, height: 900 });
+    assert.deepEqual(calls, [[1600, 900]]);
 });

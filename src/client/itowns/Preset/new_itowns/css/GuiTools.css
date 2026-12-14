@@ -1,0 +1,60 @@
+#menuDiv {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 0;
+}
+
+#menuDiv, .ac {
+    /* Disable select DAT.gui */
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    z-index: 10 !important;
+}
+
+#scrollUl {
+    overflow-y: scroll;
+    max-height: 25vw;
+}
+
+#scrollUl::-webkit-scrollbar {
+    background-color: #313336bb;
+}
+
+#scrollUl::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#menuDiv, .close-bottom {
+    width: 300px;
+}
+
+.dg li.title {
+    background: #121212 url(data:image/gif;base64,R0lGODlhBQAFAJEAAP////Pz8////////yH5BAEAAAIALAAAAAAFAAUAAAIIlI+hKgFxoCgAOw==) 6px 10px no-repeat !important;
+}
+
+.subLayerGui li.title {
+    background: #37436a url(data:image/gif;base64,R0lGODlhBQAFAJEAAP////Pz8////////yH5BAEAAAIALAAAAAAFAAUAAAIIlI+hKgFxoCgAOw==) 6px 10px no-repeat !important;
+}
+
+.subLayerGui .cr.boolean {
+    background: #2e304d !important;
+}
+
+#offDisplay {
+    color: grey;
+    background-color: rgba(70, 70, 70, 1) !important;
+}
+
+#offDisplay .closed li.title {
+    background-color: rgba(70, 70, 70, 1) !important;
+}
+#offDisplay li.title {
+    background-color: rgba(70, 70, 70, 1) !important;
+}
+
+.close-button {
+    background: #121212 !important;
+}

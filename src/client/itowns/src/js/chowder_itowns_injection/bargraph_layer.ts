@@ -3,12 +3,12 @@
  * Copyright (c) 2016-2018 RIKEN Center for Computational Science. All rights reserved.
  */
 
-import papaparse_ from '../../../3rd/js/papaparse/papaparse.js'; // この中でwindow.Papa が定義される
-const Papa = window.Papa;
-import Rainbow from '../../../3rd/js/colormap.js';
-import ExprEval from '../../../3rd/js/expr-eval.mjs';
-import encoding_ from '../../../3rd/js/encoding-japanese/encoding.min.js'; // この中でwindow.Encoding が定義される
-const Encoding = window.Encoding;
+// papaparse / encoding-japanese は UMD 形式で、webpack 経由では window ではなく module.exports に公開されるため、import した値を直接使う
+// （import した値を使わないと、TypeScript が import ごと削除してライブラリがバンドルされない）
+import Papa from '../../../../3rd/js/papaparse/papaparse.js';
+import '../../../../3rd/js/colormap.js'; // 副作用 import: この中でwindow.colormap が定義される
+import ExprEval from '../../../../3rd/js/expr-eval.mjs';
+import Encoding from '../../../../3rd/js/encoding-japanese/encoding.min.js';
 
 function checkResponse(response: Response): void {
     if (!response.ok) {

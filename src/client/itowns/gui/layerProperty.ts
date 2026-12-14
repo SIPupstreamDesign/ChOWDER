@@ -2,7 +2,7 @@
  * レイヤープロパティパネル
  */
 
-import { LayerData } from '../types/types';
+import { LayerData } from '../../types/types';
 
 type ChangeLayerPropertyFn = (data: Partial<LayerData> & { id: string; callback?: () => void }) => void;
 

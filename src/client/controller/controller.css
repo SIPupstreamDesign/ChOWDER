@@ -1228,6 +1228,12 @@ button.danger:hover:not(:disabled) {
     box-shadow: 0 0 10px rgba(0, 168, 255, 0.3);
 }
 
+.manual-link {
+    font-family: inherit;
+    text-align: center;
+    text-decoration: none;
+}
+
 .action-btn.btn-yellow {
     border-color: rgba(251, 191, 36, 0.5);
 }

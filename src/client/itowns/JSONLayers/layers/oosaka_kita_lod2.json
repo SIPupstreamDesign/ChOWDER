@@ -1,0 +1,18 @@
+{
+    "id": "大阪市北区(LOD2)",
+    "source": {
+        "type": "color",
+        "url": "PLATEAU/oosaka/LOD2/bldg_27127_kita-ku_lod2/tileset.json",
+        "crs": "EPSG:3857",
+        "format": "application/json",
+        "protocol": "plateau",
+        "view": true,
+        "opacity": 1,
+        "大阪市北区(LOD2)": false,
+        "attribution": {
+			"name": "出典：国土交通省ホームページ-大阪市北区(LOD2)",
+			"url": "https://www.mlit.go.jp/plateau/"
+		}
+    },
+    "folder": "大阪市(LOD2)"
+}

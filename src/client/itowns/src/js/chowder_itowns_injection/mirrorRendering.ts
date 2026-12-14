@@ -9,12 +9,30 @@ interface MirrorRenderer {
     domElement: HTMLCanvasElement;
 }
 
+interface MirrorGraphicsEngine {
+    renderer: MirrorRenderer;
+    label2dRenderer?: { domElement: HTMLElement };
+    onWindowResize?(width: number, height: number): void;
+}
+
 export interface MirrorView {
     controls?: MirrorControls;
     camera: { camera3D: unknown };
-    resizeRenderingArea(width: number, height: number): void;
+    /**
+     * カメラを変えずに描画領域だけを更新する。標準のiTownsバンドルには npm run build:itowns で追加済み。
+     * 差し替えたバンドルにはない場合があり、そのときは ensureRenderingAreaResize が代わりの処理を足す。
+     */
+    resizeRenderingArea?(width: number, height: number): void;
     notifyChange(camera?: unknown): void;
-    mainLoop: { gfxEngine: { renderer: MirrorRenderer; label2dRenderer?: { domElement: HTMLElement } } };
+    mainLoop: { gfxEngine: MirrorGraphicsEngine };
+}
+
+/** ミラーの描画領域を更新する手段。native はバンドル自身のAPI、substitute は代わりの処理を足したもの。 */
+export type RenderingAreaSupport = 'native' | 'substitute' | 'unavailable';
+
+export interface RenderingAreaLogger {
+    warn(message: string): void;
+    error(message: string): void;
 }
 
 export interface RenderingBufferPlan {
@@ -60,6 +78,35 @@ export function removeViewResizeListener(
     }
     removeEventListener('resize', listener);
     return true;
+}
+
+/**
+ * ミラーのViewが描画領域だけを更新できるようにする。
+ *
+ * バンドルに resizeRenderingArea がない場合は、このViewインスタンスにだけ代わりのメソッドを足す。
+ * 代わりのメソッドは gfxEngine.onWindowResize だけを呼び、カメラ・投影・LOD値を変えない。
+ * Viewのprivateな深度バッファは外から作り直せないため、更新しない。
+ * 標準の View.resize は Camera.resize を通してカメラを書き換えるため、代わりに使わない。
+ */
+export function ensureRenderingAreaResize(view: MirrorView, logger: RenderingAreaLogger): RenderingAreaSupport {
+    if (typeof view.resizeRenderingArea === 'function') {
+        return 'native';
+    }
+    const gfxEngine = view.mainLoop.gfxEngine;
+    if (typeof gfxEngine.onWindowResize !== 'function') {
+        logger.error('[ITowns] The iTowns bundle has neither View.resizeRenderingArea nor gfxEngine.onWindowResize. '
+            + 'The mirror rendering area will not follow resizes.');
+        return 'unavailable';
+    }
+    view.resizeRenderingArea = (width: number, height: number): void => {
+        if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+            return;
+        }
+        gfxEngine.onWindowResize?.(width, height);
+    };
+    logger.warn('[ITowns] The iTowns bundle has no View.resizeRenderingArea. '
+        + 'The mirror uses gfxEngine.onWindowResize instead; the depth buffer is not resized.');
+    return 'substitute';
 }
 
 export function stopMirrorControls(view: MirrorView, stopCamera: (view: MirrorView, camera: unknown) => void): void {
@@ -131,6 +178,10 @@ export function calculateDisplayViewOffset(
 }
 
 export function resizeMirrorRendering(view: MirrorView, request: RenderingAreaRequest): RenderingAreaPlan | null {
+    const resizeRenderingArea = view.resizeRenderingArea;
+    if (typeof resizeRenderingArea !== 'function') {
+        return null;
+    }
     const renderer = view.mainLoop.gfxEngine.renderer;
     const context = renderer.getContext();
     const plan = renderingBufferPlan(request.physicalWidth, request.physicalHeight, Math.min(
@@ -141,7 +192,7 @@ export function resizeMirrorRendering(view: MirrorView, request: RenderingAreaRe
         return null;
     }
     renderer.setPixelRatio(1);
-    view.resizeRenderingArea(plan.actual.width, plan.actual.height);
+    resizeRenderingArea.call(view, plan.actual.width, plan.actual.height);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     const labels = view.mainLoop.gfxEngine.label2dRenderer?.domElement;

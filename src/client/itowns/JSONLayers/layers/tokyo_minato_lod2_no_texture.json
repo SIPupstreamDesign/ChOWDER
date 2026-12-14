@@ -1,0 +1,18 @@
+{
+    "id": "港区(LOD2_no_texture)",
+    "source": {
+        "type": "color",
+        "url": "PLATEAU/tokyo/LOD2/bldg_13103_minato-ku_lod2_no_texture/tileset.json",
+        "crs": "EPSG:3857",
+        "format": "application/json",
+        "protocol": "plateau",
+        "view": true,
+        "opacity": 1,
+        "港区(LOD2_no_texture)": false,
+        "attribution": {
+			"name": "出典：国土交通省ホームページ-港区(LOD2_no_texture)",
+			"url": "https://www.mlit.go.jp/plateau/"
+		}
+    },
+    "folder": "東京23区(LOD2_no_texture)"
+}

@@ -1,0 +1,20 @@
+{
+    "id": "(3dtiles)ひまわり雲データ",
+    "source": {
+        "type": "color",
+        "url": "/data/pointcloud/3dtiles/201910100000_4326_draco/tileset.json",
+        "crs": "EPSG:4978",
+        "format": "image/png",
+        "protocol": "pointcloud",
+        "view": true,
+        "opacity": 0.8,
+        "file": "cloud.js",
+        "timeline": false,
+        "(3dtiles)ひまわり雲データ": false,
+        "attribution": {
+            "name": "出典：太陽放射コンソーシアム",
+            "url": "http://www.amaterass.org/"
+        }
+    },
+    "folder": "点群データ"
+}

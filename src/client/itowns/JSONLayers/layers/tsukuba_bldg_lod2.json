@@ -1,0 +1,19 @@
+{
+    "id": "茨城県つくば市(LOD2)",
+    "source": {
+        "type": "color",
+        "url": "PLATEAU/tsukuba/LOD2/bldg_lod2/tileset.json",
+        "crs": "EPSG:3857",
+        "format": "application/json",
+        "protocol": "plateau",
+        "view": true,
+        "opacity": 1,
+        "茨城県つくば市(LOD2)": false,
+        "attribution": {
+			"name": "出典：国土交通省ホームページ-茨城県つくば市(LOD2)",
+			"url": "https://www.mlit.go.jp/plateau/"
+		}
+    },
+    "folder": "つくば(LOD2)"
+
+}

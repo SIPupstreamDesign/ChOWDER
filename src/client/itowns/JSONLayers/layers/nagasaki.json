@@ -1,0 +1,21 @@
+{
+    "id": "長崎",
+    "source": {
+        "type": "color",
+        "url": "PointCloud/3dtiles_nagasaki/tileset.json",
+        "crs": "EPSG:4978",
+        "format": "image/png",
+        "name": "himawari",
+        "protocol": "pointcloud",
+        "view": true,
+        "opacity": 1,
+        "file": "cloud.js",
+        "timeline": false,
+        "長崎": false,
+        "attribution": {
+			"name": "出典：オープンナガサキ",
+			"url": "https://opennagasaki.nerc.or.jp/map.html"
+		}
+    },
+    "folder": "点群データ"
+}

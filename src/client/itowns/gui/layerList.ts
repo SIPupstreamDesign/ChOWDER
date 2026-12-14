@@ -3,7 +3,7 @@
  */
 
 import { LayerDialog } from './layerDialog';
-import { LayerData } from '../types/types';
+import { LayerData } from '../../types/types';
 
 type AddLayerFn = (data: any) => void;
 type DeleteLayerFn = (id: string) => void;

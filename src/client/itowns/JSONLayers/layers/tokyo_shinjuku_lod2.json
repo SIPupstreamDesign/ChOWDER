@@ -1,0 +1,18 @@
+{
+    "id": "新宿区(LOD2)",
+    "source": {
+        "type": "color",
+        "url": "PLATEAU/tokyo/LOD2/bldg_13104_shinjuku-ku_lod2/tileset.json",
+        "crs": "EPSG:3857",
+        "format": "application/json",
+        "protocol": "plateau",
+        "view": true,
+        "opacity": 1,
+        "新宿区(LOD2)": false,
+        "attribution": {
+			"name": "出典：国土交通省ホームページ-新宿区(LOD2)",
+			"url": "https://www.mlit.go.jp/plateau/"
+		}
+    },
+    "folder": "東京23区(LOD2)"
+}

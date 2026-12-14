@@ -1,0 +1,19 @@
+{
+    "id": "地理院タイル(白地図)",
+    "source": {
+        "type": "color",
+        "url": "Chiriin/blank/${z}/${x}/${y}.png",
+        "crs": "EPSG:3857",
+        "format": "image/png",
+        "protocol": "TMS",
+        "view": false,
+        "zoom": {
+            "min": 5,
+            "max": 14
+        },
+        "attribution": {
+			"name": "出典：国土地理院発行 白地図（電子地形図（タイル））",
+			"url": "https://maps.gsi.go.jp/development/ichiran.html"
+		}
+    }
+}

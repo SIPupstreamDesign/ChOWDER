@@ -4,6 +4,7 @@ import { TileImageUploader } from '../tileImageUploader';
 import { Manipulator } from '../manipulator';
 import { ClientCursor } from '../clientCursor';
 import { AdminPendingBadge } from '../adminPendingBadge';
+import { updateManualLinks } from './manualLinks';
 
 import { WebSocketClient } from './websocket/WebSocketClient';
 import type { LogFn } from './websocket/WebSocketClient';
@@ -259,7 +260,7 @@ export class ChOWDERClient {
 
         this.initEventListeners();
         this.setupViewAreaEventListeners();
-        this.updateLangButtons();
+        this.updateLocaleUI();
         this.log('Client initialized', 'info');
         this.wsClient.connect();
         requestAnimationFrame(() => this.frameUpdate());
@@ -424,9 +425,6 @@ export class ChOWDERClient {
             chpwSubmitBtn: document.getElementById('chpw-submit-btn'),
             chpwCancelBtn: document.getElementById('chpw-cancel-btn'),
             clientCursorBase: document.getElementById('client-cursor-base'),
-            
-            showHelpButton: document.getElementById('btn-view-help'),
-            showAdminHelpButton: document.getElementById('btn-view-help-admin'),
         };
 
         //ルーラーエレメント
@@ -479,7 +477,7 @@ export class ChOWDERClient {
     // イベントリスナー初期化
     // =========================================================================
 
-    private updateLangButtons(): void {
+    private updateLocaleUI(): void {
         const locale = currentLocale();
         const switcher = this.elements.langSwitcher as HTMLElement | null;
         switcher?.querySelectorAll<HTMLButtonElement>('.lang-seg-btn').forEach((btn) => {
@@ -489,6 +487,12 @@ export class ChOWDERClient {
         loginSwitcher?.querySelectorAll<HTMLButtonElement>('.lang-seg-btn').forEach((btn) => {
             btn.classList.toggle('active', btn.getAttribute('data-lang') === locale);
         });
+        const contentLink = document.querySelector<HTMLAnchorElement>('#btn-view-help');
+        const adminLink = document.querySelector<HTMLAnchorElement>('#btn-view-help-admin');
+        if (contentLink === null || adminLink === null) {
+            throw new Error('Controller manual links are missing');
+        }
+        updateManualLinks(locale, contentLink, adminLink);
     }
 
     private initEventListeners(): void {
@@ -516,7 +520,7 @@ export class ChOWDERClient {
             const lang = btn.getAttribute('data-lang') as Locale;
             if (lang && lang !== currentLocale()) {
                 await setLocale(lang);
-                this.updateLangButtons();
+                this.updateLocaleUI();
             }
         });
         (this.elements.loginLangSwitcher as HTMLElement | null)?.addEventListener('click', async (e: MouseEvent) => {
@@ -525,7 +529,7 @@ export class ChOWDERClient {
             const lang = btn.getAttribute('data-lang') as Locale;
             if (lang && lang !== currentLocale()) {
                 await setLocale(lang);
-                this.updateLangButtons();
+                this.updateLocaleUI();
             }
         });
         this.elements.createUserBtn?.addEventListener('click', () => { this.createUser(); });
@@ -834,16 +838,6 @@ export class ChOWDERClient {
         this.elements.rightMenuSetHide?.addEventListener('contextmenu', (e: MouseEvent) => { e.preventDefault(); e.stopPropagation(); this.contentManager.contentSetVisible(false); });
         this.elements.rightMenuSetVisible?.addEventListener('click', () => this.contentManager.contentSetVisible(true));
         this.elements.rightMenuSetVisible?.addEventListener('contextmenu', (e: MouseEvent) => { e.preventDefault(); e.stopPropagation(); this.contentManager.contentSetVisible(true); });
-        
-        this.elements.showHelpButton?.addEventListener('click', () => {
-            const locale = currentLocale();
-            this.elements.showHelpButton.href = 'manual/'+locale+'/3_1.html';
-        });
-        
-        this.elements.showAdminHelpButton?.addEventListener('click', () => {
-            const locale = currentLocale();
-            this.elements.showHelpButton.href = 'manual/'+locale+'/2_1.html';
-        });
     }
 
 
