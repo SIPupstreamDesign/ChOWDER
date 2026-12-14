@@ -1,0 +1,19 @@
+{
+    "id": "地理院タイル(航空写真)",
+    "source": {
+        "type": "color",
+        "url": "Chiriin/seamlessphoto/${z}/${x}/${y}.jpg",
+        "crs": "EPSG:3857",
+        "format": "image/jpg",
+        "protocol": "TMS",
+        "view": true,
+        "zoom": {
+            "min": 2,
+            "max": 16
+        },
+        "attribution": {
+			"name": "出典：国土地理院発行 全国最新写真（電子地形図（タイル））",
+			"url": "https://maps.gsi.go.jp/development/ichiran.html"
+		}
+    }
+}

@@ -5,14 +5,14 @@
  * controller.ts と同様にシンプルな 1 クラス 1 ファイル構成にリファクタリング。
  */
 
-import { ITownsMetaData, LayerData, RangeBar } from './types/types';
+import { ITownsMetaData, LayerData, RangeBar } from '../types/types';
 import { IFrameConnector } from '../common/IFrameConnector';
-import { LayerList } from './gui/layerList';
-import { LayerProperty } from './gui/layerProperty';
-import { LayerDialog } from './gui/layerDialog';
-import { TimelineSettingDialog } from './gui/timelineSettingDialog';
-import { ITownsCommand } from './commands/itownsCommands';
-import { ITownsConstants } from './constants/layerConstants';
+import { LayerList } from './GUI/layerList';
+import { LayerProperty } from './GUI/layerProperty';
+import { LayerDialog } from './GUI/layerDialog';
+import { TimelineSettingDialog } from './GUI/timelineSettingDialog';
+import { ITownsCommand } from '../commands/itownsCommands';
+import { ITownsConstants } from '../constants/layerConstants';
 import type { CameraSourceLease } from '../../common/cameraState';
 
 // ===== MetaBinary ユーティリティ =====

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <title>iTowns</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/LoadingScreen.css">
+    <link rel="stylesheet" href="./css/GuiTools.css">
+    <link rel="stylesheet" href="./css/widgets.css">
+
+    <!-- three.js と RoomEnvironment 用 import map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "../../threejs/itowns_three.js",
+            "three/addons/": "../../threejs/v0.170.0/examples/jsm/",
+            "three/examples/jsm/": "../../threejs/v0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.6/dat.gui.min.js"></script>
+    <!-- <script type="module" src="../../GUI/GuiTools_new.js"></script> -->
+    <script src="../../../chowder_injection.bundle.js"></script>
+    <script src="../../itowns/itowns.js"></script>
+    <script src="../../itowns/debug.js"></script>
+    <script src="../../itowns/itowns_widgets.js"></script>
+    <script src="../../GUI/LoadingScreen.js"></script>
+
+    <!-- jquery-k2go-timeline -->
+    <link rel="stylesheet" href="./jquery-k2go-timeline/css/style.css">
+    <link rel="stylesheet" href="./jquery-k2go-timeline/css/jquery-k2go-timeline.css">
+    <link rel="stylesheet" href="./jquery-k2go-timeline/css/play_box.css">
+    <script type="text/javascript" src="./jquery-k2go-timeline/jquery-3.6.0.js"></script>
+    <script type="text/javascript" src="./jquery-k2go-timeline/jquery-k2go-timeline.js"></script>
+
+    <!-- 初期レイヤリストファイル -->
+    <script type="text/javascript" src="../../JSONLayers/initialLayerList.js"></script>
+
+    <!-- JQuery UI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
+
+    <!-- カレンダー UI -->
+    <script type="text/javascript" src="./jquery-k2go-timeline/lib/picker.js"></script>
+    <script type="text/javascript" src="./jquery-k2go-timeline/lib/picker.date.js"></script>
+    <script type="text/javascript" src="./jquery-k2go-timeline/lib/picker.date.lang.js"></script>
+    <link rel="stylesheet" href="./jquery-k2go-timeline/css/default.css">
+    <link rel="stylesheet" href="./jquery-k2go-timeline/css/default.date.css">
+    <link rel="stylesheet" href="./jquery-k2go-timeline/css/conf_panel.css">
+
+    <!-- projectNict -->
+    <script type="text/javascript" src="./projectNict/jquery-nict-stars-view-url.js"></script>
+    <script type="text/javascript" src="./projectNict/DisplayCapture.js"></script>
+    <script type="text/javascript" src="./projectNict/FileSaver.js"></script>
+    <script type="text/javascript" src="./projectNict/colormap.js"></script>
+    <script type="text/javascript" src="./projectNict/encoding.min.js"></script>
+    <script type="text/javascript" src="./projectNict/papaparse.min.js"></script>
+</head>
+
+<body>
+    <div id="viewerDiv"></div>
+
+    <!-- 再生ボタン等の表示 -->
+    <div id="current_time2" style="z-index: 3;">
+        <div id="info"></div>
+        <input type="date" style="display:none;" />
+        <input type="time" step="1" style="display:none;" />
+        <span id="date_box">
+            <span id="cal" class="picker__input" aria-haspopup="true" aria-expanded="false" aria-readonly="false"
+                aria-owns="cal_root"></span>
+            <span id="date">0000-00-00 00:00:00</span>
+            <span id="current_time" class="timeCurrent"></span>
+        </span>
+        <span id="play_box">
+            <a id="button_loop"></a>
+            <span id="play_ctl">
+                <a id="button_back_edge"></a>
+                <a id="button_back"></a>
+                <a id="button_play_reverse"><span></span></a>
+                <a id="button_stop"></a>
+                <a id="button_play"><span></span></a>
+                <a id="button_fwd"></a>
+                <a id="button_fwd_edge"></a>
+            </span>
+            <span><a id="button_conf"></a></span>
+        </span>
+    </div>
+
+    <div id="panel-conf" class="ui-draggable ui-draggable-handle">
+        <div id="panel-conf-header">
+            <span>再生設定</span>
+            <span id="panel-conf-close"></span>
+        </div>
+        <div id="play-range-col">
+            <div id="form-title-play-speed">
+                <div id="form-title-play-speed-title">コマ送り速度</div>
+                <div class="input-area" id="play-speed-wrapper">
+                    <input type="range" id="play-speed" min="1" step="1" max="11" value="4">
+                </div>
+                <div class="value-display" id="display1"></div>
+            </div>
+        </div>
+        <div id="form-title-play-span">
+            <div id="form-title-play-span-title">コマ送り間隔</div>
+            <div class="input-area">
+                <input type="range" id="play-span" min="1" step="1" max="10" value="1">
+            </div>
+            <div class="value-display" id="display2"></div>
+        </div>
+    </div>
+
+    <!-- タイムラインバーの表示 -->
+    <div id="footer">
+        <div id="button_range">
+            <span>RangeBar</span>
+        </div>
+        <div id="timeline" style="z-index: 3;"></div>
+        <div id="slider_label">1 day</div>
+        <div id="slider">
+            <a id="button_minus"></a>
+            <input id="zoom-range" type="range" class="input-range" min="0" max="17" step="1" />
+            <a id="button_plus"></a>
+        </div>
+    </div>
+
+    <script type="module" src="./src/index.js"></script>
+</body>
+
+</html>

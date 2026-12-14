@@ -2,11 +2,12 @@
  * Copyright (c) 2016-2018 Research Institute for Information Technology(RIIT), Kyushu University. All rights reserved.
  * Copyright (c) 2016-2018 RIKEN Center for Computational Science. All rights reserved.
  */
-import { OBJLoader2 } from '../../../3rd/js/WWOBJLoader/examples/jsm/loaders/OBJLoader2.js';
+import { OBJLoader2 } from '../../../../3rd/js/WWOBJLoader/examples/jsm/loaders/OBJLoader2.js';
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js';
-import { MtlObjBridge } from '../../../3rd/js/WWOBJLoader/examples/jsm/loaders/obj2/bridge/MtlObjBridge.js';
-import encoding_ from '../../../3rd/js/encoding-japanese/encoding.min.js'; // この中でwindow.Encoding が定義されている
-const Encoding = window.Encoding;
+import { MtlObjBridge } from '../../../../3rd/js/WWOBJLoader/examples/jsm/loaders/obj2/bridge/MtlObjBridge.js';
+// encoding-japanese は UMD 形式で、webpack 経由では window ではなく module.exports に公開されるため、import した値を直接使う
+// （import した値を使わないと、TypeScript が import ごと削除してライブラリがバンドルされない）
+import Encoding from '../../../../3rd/js/encoding-japanese/encoding.min.js';
 
 const OBJInitialScale = 10000;
 

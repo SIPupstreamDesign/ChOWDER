@@ -1,0 +1,33 @@
+{
+    "id": "ひまわり雲データ",
+    "source": {
+        "type": "color",
+        "url": "PointCloud/[YYYY][MM][DD][hh][mm]/3dtiles_data/tileset.json",
+        "crs": "EPSG:4978",
+        "format": "image/png",
+        "protocol": "pointcloud",
+        "view": true,
+        "opacity": 1,
+        "timeline": true,
+        "ひまわり雲データ": false,
+        "attribution": {
+            "name": "出典：太陽放射コンソーシアム",
+            "url": "http://www.amaterass.org/"
+        }
+    },
+    "rangebar": {
+        "start": {
+            "year": 2019,
+            "month": 10,
+            "day": 10,
+            "hour": 0
+        },
+        "end": {
+            "year": 2019,
+            "month": 10,
+            "day": 10,
+            "hour": 4
+        }
+    },
+    "folder": "点群データ"
+}

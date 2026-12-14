@@ -2,7 +2,7 @@
  * レイヤー追加ダイアログ
  */
 
-import { ITownsConstants } from '../constants/layerConstants';
+import { ITownsConstants } from '../../constants/layerConstants';
 
 type LayerDialogCallback = (isOK: boolean, data?: any) => void;
 type UploadFn = (filename: string, type: string, binary: ArrayBuffer, cb: (err: any, result?: any) => void) => void;

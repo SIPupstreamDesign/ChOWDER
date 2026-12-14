@@ -1,0 +1,19 @@
+{
+    "id": "(Copc)ひまわり雲データ",
+    "source": {
+        "type": "color",
+        "url": "/data/pointcloud/copc/201910100000_4978.copc.laz",
+        "crs": "EPSG:4978",
+        "format": "image/png",
+        "protocol": "copc",
+        "view": true,
+        "opacity": 1,
+        "timeline": false,
+        "(Copc)ひまわり雲データ": false,
+        "attribution": {
+            "name": "出典：太陽放射コンソーシアム",
+            "url": "http://www.amaterass.org/"
+        }
+    },
+    "folder": "点群データ"
+}

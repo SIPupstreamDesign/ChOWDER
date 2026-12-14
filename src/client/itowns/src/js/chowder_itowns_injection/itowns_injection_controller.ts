@@ -13,6 +13,7 @@ import { createTimescaleC3DTilesLayer } from './timeseries_c3dtiles_layer';
 import { C3DTileUtil } from './c3dtile_util';
 import {
     calculateDisplayViewOffset,
+    ensureRenderingAreaResize,
     removeViewResizeListener,
     resizeMirrorRendering,
     stopMirrorControls,
@@ -342,6 +343,7 @@ export class ITownsInjectionController {
             this.iframeConnector.sendResponse(request);
         });
         stopMirrorControls(this.itownsView, (view, camera): void => { itowns.CameraUtils.stop(view, camera); });
+        ensureRenderingAreaResize(this.itownsView, console);
         const updateRendering = (): void => {
             if (this.contextLost) {
                 return;

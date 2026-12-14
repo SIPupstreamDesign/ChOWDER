@@ -1,0 +1,19 @@
+{
+    "id": "DEM",
+    "source": {
+        "type": "elevation",
+        "url": "DEM_2024/${z}/${x}/${y}.bil",
+        "crs": "EPSG:4326",
+        "format": "image/x-bil;bits=32",
+        "zoom": { 
+            "min": 8, 
+            "max": 14
+        },
+        "DEM": true,
+        "attribution": {
+			"name": "出典：「国土数値情報（数値標高モデルー10mメッシュ）」（国土交通省）",
+			"url": "https://fgd.gsi.go.jp/download/ref_dem.html"
+		}
+    },
+    "folder": "標高"
+}
