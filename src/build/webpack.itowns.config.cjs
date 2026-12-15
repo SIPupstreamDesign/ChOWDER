@@ -10,7 +10,7 @@ module.exports = {
         filename: 'itowns.js',
         library: { name: 'itowns', type: 'umd' },
         globalObject: 'globalThis',
-        clean: { keep: /^(debug\.|itowns\.zip$)/ },
+        // clean は指定しない: 出力先には手動配置のファイル(itowns_widgets.js 等)があるため、生成ファイルの上書きのみ行う
     },
     devtool: 'source-map',
     resolve: {
