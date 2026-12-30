@@ -24,7 +24,7 @@
     "express": "^5.2.1",
     "i18next": "^26.2.0",
     "ioredis": "^5.9.1",
-    "mediasoup": "^3.15.7",
+    "mediasoup": "^3.40.0",
     "mediasoup-client": "^3.7.16",
     "regenerator-runtime": "^0.14.1",
     "sharp": "^0.33.5",
